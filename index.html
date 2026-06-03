@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>模具上线申请小程序原型</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone-shell">
+      <section id="appScreen" class="app-screen">
+        <header class="topbar">
+          <div class="status-line">
+            <span>09:30</span>
+            <span class="signal">5G · 100%</span>
+          </div>
+          <div class="nav-line">
+            <button id="backBtn" class="icon-btn" aria-label="返回">‹</button>
+            <h1 id="pageTitle">模具监控</h1>
+            <button id="moreBtn" class="icon-btn" aria-label="更多">•••</button>
+          </div>
+          <div id="accountMenu" class="account-menu hidden">
+            <strong>admin</strong>
+            <button id="logoutBtn" type="button">退出登录</button>
+          </div>
+        </header>
+
+        <section id="loginPage" class="page-section login-page">
+          <section class="login-visual">
+            <div class="login-brand">
+              <strong><span>浪潮云洲</span><em>模具物联智能管理平台</em></strong>
+            </div>
+            <div class="mold-scene" aria-hidden="true">
+              <div class="scene-base"></div>
+              <div class="scene-mold">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="scene-arm"></div>
+            </div>
+          </section>
+          <section class="login-card">
+            <h2>账号登录</h2>
+            <label>
+              <span>账号</span>
+              <input id="loginUser" value="admin" autocomplete="username" />
+            </label>
+            <label>
+              <span>密码</span>
+              <input id="loginPassword" type="password" value="Lczl@2024!#" autocomplete="current-password" />
+            </label>
+            <div class="captcha-row">
+              <input id="loginCaptcha" placeholder="请输入验证码" />
+              <strong>HWBWM</strong>
+            </div>
+            <button id="loginBtn" class="login-submit">立即登录</button>
+          </section>
+        </section>
+
+        <section id="homePage" class="page-section hidden">
+          <section class="home-hero">
+            <span>模具物联智能管理平台</span>
+            <h2>首页</h2>
+            <p>总览模具资产、物联状态、维保风险与今日生产。</p>
+          </section>
+          <section class="home-stats">
+            <article class="home-stat yellow"><span>量</span><div><em>模具数量</em><strong>69</strong></div></article>
+            <article class="home-stat green"><span>联</span><div><em>模具物联</em><strong>69</strong></div></article>
+            <article class="home-stat blue"><span>离</span><div><em>模具离线</em><strong>3</strong></div></article>
+            <article class="home-stat indigo"><span>异</span><div><em>成型周期异常</em><strong>3</strong></div></article>
+            <article class="home-stat purple"><span>产</span><div><em>今日生产</em><strong>56</strong></div></article>
+            <article class="home-stat orange"><span>养</span><div><em>待保养</em><strong>15</strong></div></article>
+            <article class="home-stat lime"><span>修</span><div><em>维修中</em><strong>3</strong></div></article>
+            <article class="home-stat cyan"><span>寿</span><div><em>超寿命</em><strong>3</strong></div></article>
+            <article class="home-stat royal"><span>拆</span><div><em>已拆除</em><strong>3</strong></div></article>
+            <article class="home-stat navy"><span>警</span><div><em>今日预警</em><strong>3</strong></div></article>
+          </section>
+        </section>
+
+        <section id="moduleHome" class="page-section">
+          <section class="module-hero">
+            <span>模具物联智能管理平台</span>
+            <h2>模具监控</h2>
+            <p>集中处理上线申请、运行数据和预警闭环。</p>
+          </section>
+          <section class="module-grid">
+            <button class="module-card" data-page="apply">
+              <span class="module-icon">申</span>
+              <strong>模具上线申请</strong>
+              <em>上线、撤回、详情</em>
+            </button>
+            <button class="module-card" data-page="run">
+              <span class="module-icon">运</span>
+              <strong>运行监控</strong>
+              <em>最新上报与历史数据</em>
+            </button>
+            <button class="module-card" data-page="warning">
+              <span class="module-icon">警</span>
+              <strong>监控预警</strong>
+              <em>确认预警与曲线趋势</em>
+            </button>
+          </section>
+        </section>
+
+        <section id="assetHome" class="page-section hidden">
+          <section class="module-hero asset">
+            <span>模具物联智能管理平台</span>
+            <h2>资产管理</h2>
+            <p>处理模具验收、供应商和使用商相关资产流程。</p>
+          </section>
+          <section class="module-grid">
+            <button class="module-card" data-page="accept">
+              <span class="module-icon">验</span>
+              <strong>模具验收申请</strong>
+              <em>申请验收、材料上传、审核明细</em>
+            </button>
+            <button class="module-card" data-page="transfer">
+              <span class="module-icon">拨</span>
+              <strong>调拨过程管理</strong>
+              <em>调入验收、验收查看、路径轨迹</em>
+            </button>
+            <button class="module-card" data-page="inventory">
+              <span class="module-icon">盘</span>
+              <strong>盘点任务执行</strong>
+              <em>盘点执行、盘点记录、模具明细</em>
+            </button>
+          </section>
+        </section>
+
+        <section id="maintenanceHome" class="page-section hidden">
+          <section class="module-hero">
+            <span>模具物联智能管理平台</span>
+            <h2>模具维保</h2>
+            <p>维护作业标准、维保计划和维保任务相关流程。</p>
+          </section>
+          <section class="module-grid">
+            <button class="module-card" data-page="standard">
+              <span class="module-icon">标</span>
+              <strong>作业标准库</strong>
+              <em>作业标准增删改查、关联模具和明细维护</em>
+            </button>
+            <button class="module-card" data-page="planTask">
+              <span class="module-icon">任</span>
+              <strong>计划维保任务</strong>
+              <em>任务查询、执行、执行情况查看</em>
+            </button>
+            <button class="module-card" data-page="unplannedTask">
+              <span class="module-icon">非</span>
+              <strong>非计划维保任务</strong>
+              <em>任务新增、编辑、执行与结果维护</em>
+            </button>
+            <button class="module-card" data-page="repair">
+              <span class="module-icon">修</span>
+              <strong>模具故障报修</strong>
+              <em>报修申请、审批信息、驳回编辑</em>
+            </button>
+          </section>
+        </section>
+
+        <section id="applyPage" class="page-section hidden">
+          <section class="summary">
+            <div class="summary-card primary">
+              <span class="summary-label">待处理申请</span>
+              <strong id="pendingCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">已上线</span>
+              <strong id="onlineCount">0</strong>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">未上线</span>
+              <strong id="offlineCount">0</strong>
+            </div>
+          </section>
+
+          <section class="filter-panel">
+            <div class="search-row">
+              <input id="keywordInput" type="search" placeholder="搜索模具编码/名称/申请人" />
+              <button id="resetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="segmented" aria-label="上线状态筛选">
+              <button class="seg-btn active" data-online="全部">全部</button>
+              <button class="seg-btn" data-online="未上线">未上线</button>
+              <button class="seg-btn" data-online="已上线">已上线</button>
+            </div>
+            <div class="chips" aria-label="申请状态筛选">
+              <button class="chip active" data-apply="全部">全部</button>
+              <button class="chip" data-apply="未申请">未申请</button>
+              <button class="chip" data-apply="已申请">已申请</button>
+              <button class="chip" data-apply="已通过">已通过</button>
+              <button class="chip" data-apply="已驳回">已驳回</button>
+            </div>
+          </section>
+
+          <section class="list-toolbar">
+            <h2>申请列表</h2>
+            <span id="resultCount">0 条</span>
+          </section>
+
+          <section id="moldList" class="mold-list"></section>
+        </section>
+
+        <section id="runPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="runKeywordInput" type="search" placeholder="搜索模具编号/名称/物联号" />
+              <button id="runResetBtn" class="ghost-btn">重置</button>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>最新运行数据</h2>
+            <span id="runCount">0 条</span>
+          </section>
+          <section id="runList" class="mold-list"></section>
+        </section>
+
+        <section id="warningPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="warningKeywordInput" type="search" placeholder="搜索模具编号/预警类型" />
+              <button id="warningResetBtn" class="ghost-btn">重置</button>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>当前预警</h2>
+            <span id="warningCount">0 条</span>
+          </section>
+          <section id="warningList" class="mold-list"></section>
+        </section>
+
+        <section id="acceptPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="acceptKeywordInput" type="search" placeholder="搜索模具编号/名称/供应商" />
+              <button id="acceptResetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="segmented" aria-label="验收状态筛选">
+              <button class="accept-status seg-btn active" data-accept-status="全部">全部</button>
+              <button class="accept-status seg-btn" data-accept-status="未验收">未验收</button>
+              <button class="accept-status seg-btn" data-accept-status="已验收">已验收</button>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>验收申请列表</h2>
+            <span id="acceptCount">0 条</span>
+          </section>
+          <section id="acceptList" class="mold-list"></section>
+        </section>
+
+        <section id="transferPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="transferKeywordInput" type="search" placeholder="搜索调拨单号/模具编号/名称" />
+              <button id="transferResetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="segmented" aria-label="调拨状态筛选">
+              <button class="transfer-status seg-btn active" data-transfer-status="全部">全部</button>
+              <button class="transfer-status seg-btn" data-transfer-status="调拨中">调拨中</button>
+              <button class="transfer-status seg-btn" data-transfer-status="调拨成功">调拨成功</button>
+              <button class="transfer-status seg-btn" data-transfer-status="调拨结束">调拨结束</button>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>调拨单列表</h2>
+            <span id="transferCount">0 条</span>
+          </section>
+          <section id="transferList" class="mold-list"></section>
+        </section>
+
+        <section id="inventoryPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="inventoryKeywordInput" type="search" placeholder="搜索盘点任务编号/名称" />
+              <button id="inventoryResetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="form-mini-grid">
+              <select id="inventoryStatusFilter">
+                <option value="全部">全部任务状态</option>
+                <option value="待盘点">待盘点</option>
+                <option value="盘点中">盘点中</option>
+                <option value="盘点完成">盘点完成</option>
+                <option value="超期未完成">超期未完成</option>
+              </select>
+              <select id="inventoryResultFilter">
+                <option value="全部">全部盘点结果</option>
+                <option value="正常">正常</option>
+                <option value="盘亏">盘亏</option>
+                <option value="盘盈">盘盈</option>
+              </select>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>盘点任务执行</h2>
+            <span id="inventoryCount">0 条</span>
+          </section>
+          <section id="inventoryList" class="mold-list"></section>
+        </section>
+
+        <section id="standardPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="standardKeywordInput" type="search" placeholder="搜索作业标准编号/名称" />
+              <button id="standardResetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="form-mini-grid">
+              <select id="standardJobTypeFilter" aria-label="作业类型筛选">
+                <option value="全部">全部作业类型</option>
+                <option value="保养">保养</option>
+                <option value="润滑">润滑</option>
+                <option value="维修">维修</option>
+              </select>
+              <select id="standardMoldTypeFilter" aria-label="模具类型筛选">
+                <option value="全部">全部模具类型</option>
+                <option value="冲压模">冲压模</option>
+                <option value="压铸模">压铸模</option>
+                <option value="多型腔两板模">多型腔两板模</option>
+              </select>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>作业标准库</h2>
+            <button id="addStandardBtn" class="primary-btn">新增</button>
+            <span id="standardCount">0 条</span>
+          </section>
+          <section id="standardList" class="mold-list"></section>
+        </section>
+
+        <section id="planTaskPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="planTaskKeywordInput" type="search" placeholder="搜索任务编号/名称/模具编号" />
+              <button id="planTaskResetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="form-mini-grid">
+              <select id="planTaskStatusFilter" aria-label="任务状态筛选">
+                <option value="全部">全部任务状态</option>
+                <option value="待执行">待执行</option>
+                <option value="执行中">执行中</option>
+                <option value="已逾期">已逾期</option>
+                <option value="已完成">已完成</option>
+                <option value="已关闭">已关闭</option>
+              </select>
+              <select id="planTaskTypeFilter" aria-label="任务类型筛选">
+                <option value="全部">全部任务类型</option>
+                <option value="保养">保养</option>
+                <option value="检修">检修</option>
+              </select>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>计划维保任务</h2>
+            <span id="planTaskCount">0 条</span>
+          </section>
+          <section id="planTaskList" class="mold-list"></section>
+        </section>
+
+        <section id="unplannedTaskPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="unplannedTaskKeywordInput" type="search" placeholder="搜索任务编号/名称/执行人" />
+              <button id="unplannedTaskResetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="form-mini-grid">
+              <select id="unplannedTaskTypeFilter" aria-label="任务类型筛选">
+                <option value="全部">全部任务类型</option>
+                <option value="点检">点检</option>
+                <option value="维修">维修</option>
+              </select>
+              <select id="unplannedTaskResultFilter" aria-label="执行结果筛选">
+                <option value="全部">全部执行结果</option>
+                <option value="正常">正常</option>
+                <option value="异常">异常</option>
+                <option value="未执行">未执行</option>
+              </select>
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>非计划维保任务</h2>
+            <button id="addUnplannedTaskBtn" class="primary-btn">新增</button>
+            <span id="unplannedTaskCount">0 条</span>
+          </section>
+          <section id="unplannedTaskList" class="mold-list"></section>
+        </section>
+
+        <section id="repairPage" class="page-section hidden">
+          <section class="filter-panel compact">
+            <div class="search-row">
+              <input id="repairKeywordInput" type="search" placeholder="搜索工单编号/模具编号/名称" />
+              <button id="repairResetBtn" class="ghost-btn">重置</button>
+            </div>
+            <div class="form-mini-grid">
+              <select id="repairStatusFilter">
+                <option value="全部">全部申请状态</option>
+                <option value="已申请">已申请</option>
+                <option value="已通过">已通过</option>
+                <option value="已驳回">已驳回</option>
+              </select>
+              <input id="repairDateFilter" type="date" aria-label="工单申请时间" />
+            </div>
+          </section>
+          <section class="list-toolbar">
+            <h2>模具故障报修</h2>
+            <button id="addRepairBtn" class="primary-btn">新增</button>
+            <span id="repairCount">0 条</span>
+          </section>
+          <section id="repairList" class="mold-list"></section>
+        </section>
+
+        <nav class="bottom-nav">
+          <button class="bottom-tab" data-page="home">首页</button>
+          <button class="bottom-tab active" data-page="module">模具监控</button>
+          <button class="bottom-tab" data-page="asset">资产管理</button>
+          <button class="bottom-tab" data-page="maintenance">模具维保</button>
+        </nav>
+      </section>
+    </main>
+
+    <div id="applyDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3>上线申请</h3>
+          <button class="icon-btn close-apply" aria-label="关闭">×</button>
+        </header>
+        <form id="applyForm" class="form-body">
+          <div class="readonly-card">
+            <span id="applyMoldCode"></span>
+            <strong id="applyMoldName"></strong>
+            <em id="applyWorkCenter"></em>
+          </div>
+          <label>
+            安装时间
+            <input name="date" type="date" required />
+          </label>
+          <label>
+            物联号
+            <div class="scan-field">
+              <input name="iotNo" type="text" maxlength="12" placeholder="请输入物联号" required />
+              <button id="scanIotBtn" type="button" class="scan-btn">扫码</button>
+            </div>
+          </label>
+          <label>
+            备注
+            <textarea name="remark" rows="3" maxlength="50" placeholder="请输入备注"></textarea>
+          </label>
+          <label>
+            附件
+            <button type="button" class="upload-btn">上传图片</button>
+          </label>
+          <p class="form-tip">最多上传三张，仅支持 jpg/png 类型图片，且不超过 500kb</p>
+          <footer class="drawer-actions">
+            <button type="button" class="ghost-btn close-apply">取消</button>
+            <button type="submit" class="primary-btn">提交申请</button>
+          </footer>
+        </form>
+      </section>
+    </div>
+
+    <div id="detailDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="detailTitle">上线申请详情</h3>
+          <button class="icon-btn close-detail" aria-label="关闭">×</button>
+        </header>
+        <div id="detailBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="curveDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3>预警曲线</h3>
+          <button class="icon-btn close-curve" aria-label="关闭">×</button>
+        </header>
+        <div id="curveBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="acceptDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="acceptDrawerTitle">模具验收申请</h3>
+          <button class="icon-btn close-accept" aria-label="关闭">×</button>
+        </header>
+        <div id="acceptBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="materialDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="materialTitle">材料明细</h3>
+          <button class="icon-btn close-material" aria-label="关闭">×</button>
+        </header>
+        <div id="materialBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="transferDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="transferDrawerTitle">调拨过程管理</h3>
+          <button class="icon-btn close-transfer" aria-label="关闭">×</button>
+        </header>
+        <div id="transferBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="inventoryDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="inventoryDrawerTitle">盘点任务执行</h3>
+          <button class="icon-btn close-inventory" aria-label="关闭">×</button>
+        </header>
+        <div id="inventoryBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="inventoryDetailDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3>模具盘点明细</h3>
+          <button class="icon-btn close-inventory-detail" aria-label="关闭">×</button>
+        </header>
+        <div id="inventoryDetailBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="standardDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="standardDrawerTitle">作业标准信息</h3>
+          <button class="icon-btn close-standard" aria-label="关闭">×</button>
+        </header>
+        <div id="standardBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="standardSubDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="standardSubTitle">添加</h3>
+          <button class="icon-btn close-standard-sub" aria-label="关闭">×</button>
+        </header>
+        <div id="standardSubBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="planTaskDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="planTaskDrawerTitle">计划维保任务</h3>
+          <button class="icon-btn close-plan-task" aria-label="关闭">×</button>
+        </header>
+        <div id="planTaskBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="unplannedTaskDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="unplannedTaskDrawerTitle">非计划维保任务</h3>
+          <button class="icon-btn close-unplanned-task" aria-label="关闭">×</button>
+        </header>
+        <div id="unplannedTaskBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="repairDrawer" class="overlay" aria-hidden="true">
+      <section class="drawer detail">
+        <div class="drawer-handle"></div>
+        <header class="drawer-header">
+          <h3 id="repairDrawerTitle">模具故障报修</h3>
+          <button class="icon-btn close-repair" aria-label="关闭">×</button>
+        </header>
+        <div id="repairBody" class="detail-body"></div>
+      </section>
+    </div>
+
+    <div id="confirmDialog" class="modal-mask" aria-hidden="true">
+      <section class="confirm-card">
+        <h3>确认撤回该申请？</h3>
+        <p>撤回后该模具将恢复为未上线、未申请状态，可重新编辑并提交上线申请。</p>
+        <div class="confirm-actions">
+          <button id="cancelWithdraw" class="ghost-btn">取消</button>
+          <button id="confirmWithdraw" class="danger-btn">确认撤回</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="standardDeleteDialog" class="modal-mask" aria-hidden="true">
+      <section class="confirm-card">
+        <h3>确认删除该作业标准？</h3>
+        <p>删除后该作业标准及关联模具、作业明细将从列表中移除。</p>
+        <div class="confirm-actions">
+          <button id="cancelStandardDelete" class="ghost-btn">取消</button>
+          <button id="confirmStandardDelete" class="danger-btn">确认删除</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="unplannedDeleteDialog" class="modal-mask" aria-hidden="true">
+      <section class="confirm-card">
+        <h3>确认删除该非计划维保任务？</h3>
+        <p>删除后该任务及关联执行信息将从列表中移除。</p>
+        <div class="confirm-actions">
+          <button id="cancelUnplannedDelete" class="ghost-btn">取消</button>
+          <button id="confirmUnplannedDelete" class="danger-btn">确认删除</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
