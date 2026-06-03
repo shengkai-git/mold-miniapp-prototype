@@ -286,6 +286,48 @@ const warnings = [
       ["2026-06-02 13:45:22", 1, "预警后"],
     ],
   },
+  {
+    id: 4,
+    rule: "模具离线预警",
+    description: "模盒超过30分钟未上报运行数据",
+    setting: ">30分钟",
+    alarmLevel: "2",
+    code: "M20251028009",
+    name: "空调外壳模",
+    moldType: "冲压模",
+    warningTime: "2026-06-03 08:30:12",
+    confirmTime: "-",
+    confirmer: "-",
+    curve: [["08:00", 1, "预警前"], ["08:10", 1, "预警前"], ["08:30", 0, "预警点"], ["08:50", 0, "预警后"], ["09:10", 0, "预警后"]],
+  },
+  {
+    id: 5,
+    rule: "成型周期异常预警",
+    description: "成型周期超过标准周期阈值",
+    setting: ">20s",
+    alarmLevel: "2",
+    code: "M20251120020",
+    name: "手机壳注塑模",
+    moldType: "注塑模",
+    warningTime: "2026-06-03 08:42:18",
+    confirmTime: "-",
+    confirmer: "-",
+    curve: [["08:00", 0, "预警前"], ["08:10", 0, "预警前"], ["08:42", 1, "预警点"], ["09:00", 1, "预警后"], ["09:20", 1, "预警后"]],
+  },
+  {
+    id: 6,
+    rule: "报废预警",
+    description: "累计合模数达到工程设计寿命",
+    setting: ">=设计寿命",
+    alarmLevel: "1",
+    code: "M20260518019",
+    name: "智慧模盒",
+    moldType: "冲压模",
+    warningTime: "2026-06-03 09:05:22",
+    confirmTime: "-",
+    confirmer: "-",
+    curve: [["08:00", 0, "预警前"], ["08:30", 0, "预警前"], ["09:05", 1, "预警点"], ["09:30", 1, "预警后"], ["10:00", 1, "预警后"]],
+  },
 ];
 
 const acceptanceMaterials = [
@@ -812,6 +854,65 @@ function goBack() {
   showPage("home");
 }
 
+function setRunFocus(keyword, message) {
+  state.runKeyword = keyword;
+  els.runKeyword.value = keyword;
+  renderRunList();
+  showPage("run");
+  showToast(message);
+}
+
+function setWarningFocus(keyword, message) {
+  state.warningKeyword = keyword;
+  els.warningKeyword.value = keyword;
+  renderWarningList();
+  showPage("warning");
+  showToast(message);
+}
+
+function setPlanTaskFocus(status, message) {
+  state.planTaskKeyword = "";
+  state.planTaskStatus = status;
+  state.planTaskType = "全部";
+  els.planTaskKeyword.value = "";
+  els.planTaskStatus.value = status;
+  els.planTaskType.value = "全部";
+  renderPlanTaskList();
+  showPage("planTask");
+  showToast(message);
+}
+
+function setRepairFocus(message) {
+  state.repairKeyword = "";
+  state.repairStatus = "已申请";
+  state.repairDate = "";
+  els.repairKeyword.value = "";
+  els.repairStatus.value = "已申请";
+  els.repairDate.value = "";
+  renderRepairList();
+  showPage("repair");
+  showToast(message);
+}
+
+function handleHomeStat(target) {
+  const actions = {
+    moldCount: () => {
+      showPage("asset");
+      showToast("已进入资产管理，可查看全部模具资产功能");
+    },
+    iot: () => setRunFocus("", "已定位模具物联运行监控列表"),
+    offline: () => setWarningFocus("离线", "已定位模具离线预警数据"),
+    cycle: () => setWarningFocus("成型周期", "已定位成型周期预警数据"),
+    production: () => setRunFocus("生产", "已定位今日生产状态数据"),
+    maintenance: () => setPlanTaskFocus("待执行", "已定位待保养任务"),
+    repair: () => setRepairFocus("已定位维修中/未完成报修数据"),
+    life: () => setWarningFocus("报废", "已定位报废预警数据"),
+    removed: () => setWarningFocus("拆除", "已定位拆除预警数据"),
+    todayWarning: () => setWarningFocus("", "已定位今日预警数据"),
+  };
+  actions[target]?.();
+}
+
 function statusClass(prefix, value) {
   if (prefix === "online") return value === "已上线" ? "online" : "offline";
   if (value === "已申请") return "apply-pending";
@@ -940,7 +1041,7 @@ function closeDetail() {
 function filteredRuns() {
   const keyword = state.runKeyword.trim().toLowerCase();
   return runReports.filter((item) =>
-    !keyword || [item.code, item.name, item.iotNo].some((part) => String(part).toLowerCase().includes(keyword)),
+    !keyword || [item.code, item.name, item.iotNo, item.productionStatus].some((part) => String(part).toLowerCase().includes(keyword)),
   );
 }
 
@@ -2439,6 +2540,10 @@ document.querySelectorAll(".module-card").forEach((button) => {
 els.loginBtn.addEventListener("click", () => {
   showToast("登录成功");
   showPage("home");
+});
+
+document.querySelectorAll("[data-home-target]").forEach((card) => {
+  card.addEventListener("click", () => handleHomeStat(card.dataset.homeTarget));
 });
 
 els.backBtn.addEventListener("click", goBack);
