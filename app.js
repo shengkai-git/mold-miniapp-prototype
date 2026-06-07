@@ -692,20 +692,25 @@ const els = {
   unplannedTaskPage: document.querySelector("#unplannedTaskPage"),
   repairPage: document.querySelector("#repairPage"),
   keyword: document.querySelector("#keywordInput"),
+  applyScan: document.querySelector("#applyScanBtn"),
   reset: document.querySelector("#resetBtn"),
   runKeyword: document.querySelector("#runKeywordInput"),
+  runScan: document.querySelector("#runScanBtn"),
   runReset: document.querySelector("#runResetBtn"),
   runList: document.querySelector("#runList"),
   runCount: document.querySelector("#runCount"),
   warningKeyword: document.querySelector("#warningKeywordInput"),
+  warningScan: document.querySelector("#warningScanBtn"),
   warningReset: document.querySelector("#warningResetBtn"),
   warningList: document.querySelector("#warningList"),
   warningCount: document.querySelector("#warningCount"),
   acceptKeyword: document.querySelector("#acceptKeywordInput"),
+  acceptScan: document.querySelector("#acceptScanBtn"),
   acceptReset: document.querySelector("#acceptResetBtn"),
   acceptList: document.querySelector("#acceptList"),
   acceptCount: document.querySelector("#acceptCount"),
   transferKeyword: document.querySelector("#transferKeywordInput"),
+  transferScan: document.querySelector("#transferScanBtn"),
   transferReset: document.querySelector("#transferResetBtn"),
   transferList: document.querySelector("#transferList"),
   transferCount: document.querySelector("#transferCount"),
@@ -716,6 +721,7 @@ const els = {
   inventoryList: document.querySelector("#inventoryList"),
   inventoryCount: document.querySelector("#inventoryCount"),
   standardKeyword: document.querySelector("#standardKeywordInput"),
+  standardScan: document.querySelector("#standardScanBtn"),
   standardReset: document.querySelector("#standardResetBtn"),
   standardJobType: document.querySelector("#standardJobTypeFilter"),
   standardMoldType: document.querySelector("#standardMoldTypeFilter"),
@@ -723,12 +729,14 @@ const els = {
   standardCount: document.querySelector("#standardCount"),
   addStandard: document.querySelector("#addStandardBtn"),
   planTaskKeyword: document.querySelector("#planTaskKeywordInput"),
+  planTaskScan: document.querySelector("#planTaskScanBtn"),
   planTaskReset: document.querySelector("#planTaskResetBtn"),
   planTaskStatus: document.querySelector("#planTaskStatusFilter"),
   planTaskType: document.querySelector("#planTaskTypeFilter"),
   planTaskList: document.querySelector("#planTaskList"),
   planTaskCount: document.querySelector("#planTaskCount"),
   unplannedTaskKeyword: document.querySelector("#unplannedTaskKeywordInput"),
+  unplannedTaskScan: document.querySelector("#unplannedTaskScanBtn"),
   unplannedTaskReset: document.querySelector("#unplannedTaskResetBtn"),
   unplannedTaskType: document.querySelector("#unplannedTaskTypeFilter"),
   unplannedTaskResult: document.querySelector("#unplannedTaskResultFilter"),
@@ -736,6 +744,7 @@ const els = {
   unplannedTaskCount: document.querySelector("#unplannedTaskCount"),
   addUnplannedTask: document.querySelector("#addUnplannedTaskBtn"),
   repairKeyword: document.querySelector("#repairKeywordInput"),
+  repairScan: document.querySelector("#repairScanBtn"),
   repairReset: document.querySelector("#repairResetBtn"),
   repairStatus: document.querySelector("#repairStatusFilter"),
   repairDate: document.querySelector("#repairDateFilter"),
@@ -1580,6 +1589,7 @@ function openInventoryCheck(id) {
   state.inventorySurplusRows = 1;
   els.inventoryDrawerTitle.textContent = "盘点";
   renderInventoryCheckBody(item);
+  decorateInventoryScanControls();
   openInventoryDrawer();
 }
 
@@ -1629,6 +1639,28 @@ function renderInventoryCheckBody(item) {
       <button class="primary-btn" id="submitInventory">提交</button>
     </div>
   `;
+}
+
+function decorateInventoryScanControls() {
+  const searchRow = els.inventoryBody.querySelector(".inventory-search-row");
+  if (searchRow && !searchRow.querySelector("[data-inventory-check-scan]")) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "scan-action-btn";
+    button.dataset.inventoryCheckScan = "true";
+    button.textContent = "扫码";
+    searchRow.insertBefore(button, searchRow.lastElementChild);
+  }
+  els.inventoryBody.querySelectorAll(".inventory-surplus-card").forEach((card, index) => {
+    if (card.querySelector("[data-surplus-scan]")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "scan-action-btn";
+    button.dataset.surplusScan = String(index);
+    button.textContent = "扫码";
+    const checkNo = card.querySelector(".check-no");
+    if (checkNo) checkNo.insertAdjacentElement("afterend", button);
+  });
 }
 
 function openInventoryView(id) {
@@ -2498,6 +2530,127 @@ function showToast(message) {
   showToast.timer = window.setTimeout(() => els.toast.classList.remove("show"), 1800);
 }
 
+function setKeyword(input, key, value, render) {
+  state[key] = value;
+  input.value = value;
+  render();
+}
+
+function chooseScanItem(list, index = 0) {
+  return list[index % list.length];
+}
+
+function handleApplyScan() {
+  const mold = chooseScanItem(molds);
+  state.online = "全部";
+  state.apply = "全部";
+  document.querySelectorAll("button[data-online]").forEach((item) => item.classList.toggle("active", item.dataset.online === "全部"));
+  document.querySelectorAll(".chip").forEach((item) => item.classList.toggle("active", item.dataset.apply === "全部"));
+  setKeyword(els.keyword, "keyword", mold.code, renderList);
+  showToast(`扫码成功，已定位 ${mold.code}`);
+  if (mold.onlineStatus === "未上线" && mold.applyStatus === "未申请") openApply(mold.id);
+  else openDetail(mold.id);
+}
+
+function handleRunScan() {
+  const item = chooseScanItem(runReports);
+  setKeyword(els.runKeyword, "runKeyword", item.code, renderRunList);
+  showToast(`扫码成功，已定位 ${item.code} 运行数据`);
+}
+
+function handleWarningScan() {
+  const item = warnings.find((warning) => warning.code) || null;
+  if (!item) {
+    showToast("当前模具无预警");
+    return;
+  }
+  setKeyword(els.warningKeyword, "warningKeyword", item.code, renderWarningList);
+  if (filteredWarnings().length) showToast(`扫码成功，已定位 ${item.code} 预警数据`);
+  else showToast("当前模具无预警");
+}
+
+function handleAcceptScan() {
+  const item = chooseScanItem(acceptances);
+  state.acceptStatus = "全部";
+  document.querySelectorAll(".accept-status").forEach((button) => button.classList.toggle("active", button.dataset.acceptStatus === "全部"));
+  setKeyword(els.acceptKeyword, "acceptKeyword", item.code, renderAcceptList);
+  showToast(`扫码成功，已定位 ${item.code}`);
+  if (item.acceptStatus === "未验收" && (item.applyStatus === "未申请" || item.applyStatus === "已驳回")) openAcceptApply(item.id);
+  else openAcceptView(item.id);
+}
+
+function handleTransferScan() {
+  const item = chooseScanItem(transfers, 2);
+  state.transferStatus = "全部";
+  document.querySelectorAll(".transfer-status").forEach((button) => button.classList.toggle("active", button.dataset.transferStatus === "全部"));
+  setKeyword(els.transferKeyword, "transferKeyword", item.code, renderTransferList);
+  showToast(`扫码成功，已定位 ${item.code}`);
+  if (item.status === "调拨中") openTransferIn(item.id);
+  else openTransferAcceptView(item.id);
+}
+
+function handleStandardScan() {
+  const standard = jobStandards.find((item) => item.molds.some((mold) => mold.code));
+  const mold = standard?.molds[0];
+  if (!standard || !mold) {
+    showToast("未找到该模具作业标准");
+    return;
+  }
+  setKeyword(els.standardKeyword, "standardKeyword", standard.no, renderStandardList);
+  showToast(`扫码成功，已打开 ${mold.code} 作业标准`);
+  openStandard("查看", standard.id);
+}
+
+function handlePlanTaskScan() {
+  const item = chooseScanItem(planTasks);
+  state.planTaskStatus = "全部";
+  state.planTaskType = "全部";
+  els.planTaskStatus.value = "全部";
+  els.planTaskType.value = "全部";
+  setKeyword(els.planTaskKeyword, "planTaskKeyword", item.moldCode, renderPlanTaskList);
+  showToast(`扫码成功，已定位 ${item.moldCode}`);
+  if (["待执行", "执行中", "已逾期"].includes(item.status)) openPlanTaskExecute(item.id);
+  else openPlanTaskView(item.id);
+}
+
+function handleUnplannedTaskScan() {
+  const item = unplannedTasks.find((task) => task.molds.length);
+  const mold = item?.molds[0];
+  if (!item || !mold) {
+    showToast("未找到该模具非计划维保任务");
+    return;
+  }
+  state.unplannedTaskType = "全部";
+  state.unplannedTaskResult = "全部";
+  els.unplannedTaskType.value = "全部";
+  els.unplannedTaskResult.value = "全部";
+  setKeyword(els.unplannedTaskKeyword, "unplannedTaskKeyword", item.no, renderUnplannedTaskList);
+  showToast(`扫码成功，已定位 ${mold.code}`);
+  if (item.result === "未执行") openUnplannedExecute(item.id);
+  else openUnplannedTask("查看", item.id);
+}
+
+function handleRepairScan() {
+  const order = repairOrders.find((item) => item.moldCode);
+  if (order) {
+    state.repairStatus = "全部";
+    state.repairDate = "";
+    els.repairStatus.value = "全部";
+    els.repairDate.value = "";
+    setKeyword(els.repairKeyword, "repairKeyword", order.moldCode, renderRepairList);
+    showToast(`扫码成功，已定位 ${order.moldCode} 报修状态`);
+    openRepair("查看", order.id);
+    return;
+  }
+  const mold = availableStandardMolds()[0];
+  openRepair("新增");
+  state.repairDraft.moldCode = mold.code;
+  state.repairDraft.moldName = mold.name;
+  state.repairDraft.moldType = mold.type;
+  renderRepairForm("新增", false);
+  showToast("扫码成功，已进入新增故障报修");
+}
+
 document.querySelectorAll("button[data-online]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll("button[data-online]").forEach((item) => item.classList.remove("active"));
@@ -2893,15 +3046,33 @@ els.inventoryBody.addEventListener("click", (event) => {
   if (event.target.closest(".close-inventory-inline")) closeInventory();
   if (event.target.closest("#openInventoryDetail")) openInventoryDetail();
   const item = inventoryTasks.find((row) => row.id === state.activeInventoryId);
+  const checkScan = event.target.closest("[data-inventory-check-scan]");
+  if (checkScan) {
+    const firstYes = els.inventoryBody.querySelector('.inventory-check-item input[type="radio"]');
+    if (firstYes) firstYes.checked = true;
+    showToast("扫码成功，已标记该模具盘得");
+  }
+  const surplusScan = event.target.closest("[data-surplus-scan]");
+  if (surplusScan) {
+    const card = surplusScan.closest(".inventory-surplus-card");
+    const inputs = card ? card.querySelectorAll("input") : [];
+    const mold = availableStandardMolds()[Number(surplusScan.dataset.surplusScan) % availableStandardMolds().length];
+    if (inputs[0]) inputs[0].value = mold.code;
+    if (inputs[1]) inputs[1].value = mold.name;
+    if (inputs[2]) inputs[2].value = "扫码发现未在应盘清单中的模具";
+    showToast("扫码成功，已录入盘盈模具");
+  }
   if (event.target.closest("[data-add-surplus-row]") && item) {
     state.inventorySurplusRows += 1;
     renderInventoryCheckBody(item);
+    decorateInventoryScanControls();
     showToast("已新增一行盘盈录入");
   }
   const removeSurplus = event.target.closest("[data-remove-surplus-row]");
   if (removeSurplus && item) {
     state.inventorySurplusRows = Math.max(1, state.inventorySurplusRows - 1);
     renderInventoryCheckBody(item);
+    decorateInventoryScanControls();
     showToast("已删除一行盘盈录入");
   }
   if (event.target.closest("#saveInventory")) showToast("保存成功");
@@ -3195,6 +3366,20 @@ document.querySelector("#cancelStandardDelete").addEventListener("click", closeS
 document.querySelector("#confirmStandardDelete").addEventListener("click", confirmStandardDelete);
 document.querySelector("#cancelUnplannedDelete").addEventListener("click", closeUnplannedDelete);
 document.querySelector("#confirmUnplannedDelete").addEventListener("click", confirmUnplannedDelete);
+[
+  ["#applyScanBtn", handleApplyScan],
+  ["#runScanBtn", handleRunScan],
+  ["#warningScanBtn", handleWarningScan],
+  ["#acceptScanBtn", handleAcceptScan],
+  ["#transferScanBtn", handleTransferScan],
+  ["#standardScanBtn", handleStandardScan],
+  ["#planTaskScanBtn", handlePlanTaskScan],
+  ["#unplannedTaskScanBtn", handleUnplannedTaskScan],
+  ["#repairScanBtn", handleRepairScan],
+].forEach(([selector, handler]) => {
+  document.querySelector(selector)?.addEventListener("click", handler);
+});
+
 document.querySelector("#scanIotBtn").addEventListener("click", () => {
   const scannedNo = `WL${Date.now().toString().slice(-10)}`;
   els.applyForm.elements.iotNo.value = scannedNo;

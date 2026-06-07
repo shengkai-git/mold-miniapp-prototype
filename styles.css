@@ -511,6 +511,10 @@ button {
   gap: 8px;
 }
 
+.search-row.with-scan {
+  grid-template-columns: minmax(0, 1fr) 56px 56px;
+}
+
 .form-mini-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -551,7 +555,8 @@ textarea:focus {
 .ghost-btn,
 .primary-btn,
 .danger-btn,
-.upload-btn {
+.upload-btn,
+.scan-action-btn {
   min-height: 36px;
   border-radius: 6px;
   border: 1px solid var(--line);
@@ -559,6 +564,13 @@ textarea:focus {
   color: var(--muted);
   padding: 0 12px;
   white-space: nowrap;
+}
+
+.scan-action-btn {
+  border-color: rgba(31, 122, 246, 0.2);
+  color: var(--blue);
+  background: var(--blue-2);
+  font-weight: 700;
 }
 
 .form-tip {
@@ -971,7 +983,7 @@ textarea:focus {
 
 .inventory-search-row {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr 52px 52px;
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -997,6 +1009,18 @@ textarea:focus {
   background: var(--blue-2);
   font-size: 12px;
   font-weight: 700;
+}
+
+.inventory-surplus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inventory-surplus-head .scan-action-btn {
+  min-height: 30px;
+  padding: 0 10px;
 }
 
 .inventory-check-item strong {
